@@ -102,7 +102,7 @@ breakeven, its target-margin price and a retail price point. There are
 
 ## What the cost proxy is
 
-Across the 98,665 orders that appear in both the item table and the payments table, the amount paid equals item price plus freight to the cent in 99.6% of them. So in this dataset freight is money the customer paid on top of the item price; it is the only cost-like figure recorded, and this project treats it as the cost per line. The dataset does not say whether the seller absorbs the carrier's charge or passes it on, so read net as *price after freight*, never as profit.
+Across the 98,665 orders that appear in both the item table and the payments table, the amount paid equals item price plus freight to the cent in 99.63% of them. So in this dataset freight is money the customer paid on top of the item price; it is the only cost-like figure recorded, and this project treats it as the cost per line. The dataset does not say whether the seller absorbs the carrier's charge or passes it on, so read net as *price after freight*, never as profit.
 
 ## Reproducing this
 
@@ -119,7 +119,9 @@ Data files (SHA-256 prefixes):
 Excluded line items (orders that never became a sale): canceled: 542, unavailable: 7.
 
 ```
-python -m pip install -r requirements.txt
-margin-radar fetch-data
-margin-radar analyze
+python3 -m pip install -r requirements.txt
+python3 -m margin_radar.cli demo
 ```
+
+`demo` downloads the pinned files, verifies their SHA-256, and rebuilds this
+report, the CSV extracts and the dashboard.

@@ -194,7 +194,7 @@ def build_report(catalog: Catalog,
         audit_text = (
             f"Across the {audit['matched_orders']:,} orders that appear in both the item table and the "
             f"payments table, the amount paid equals item price plus freight to the cent in "
-            f"{format_pct(audit['matched_to_the_cent_pct'])} of them. So in this dataset freight is money "
+            f"{format_pct(audit['matched_to_the_cent_pct'], 2)} of them. So in this dataset freight is money "
             f"the customer paid on top of the item price; it is the only cost-like figure recorded, and this "
             f"project treats it as the cost per line. The dataset does not say whether the seller absorbs the "
             f"carrier's charge or passes it on, so read net as *price after freight*, never as profit."
@@ -253,10 +253,12 @@ Data files (SHA-256 prefixes):
 Excluded line items (orders that never became a sale): {excluded_text}.
 
 ```
-python -m pip install -r requirements.txt
-margin-radar fetch-data
-margin-radar analyze
+python3 -m pip install -r requirements.txt
+python3 -m margin_radar.cli demo
 ```
+
+`demo` downloads the pinned files, verifies their SHA-256, and rebuilds this
+report, the CSV extracts and the dashboard.
 """
     report_path = out_dir / REPORT_FILE
     report_path.write_text(body)
