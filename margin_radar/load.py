@@ -117,7 +117,8 @@ class Catalog:
 
 
 def build_line_items(tables: dict[str, pd.DataFrame],
-                     drop_statuses=EXCLUDED_STATUSES) -> Catalog:
+                     drop_statuses=EXCLUDED_STATUSES,
+                     manifest: dict | None = None) -> Catalog:
     """Join items, products, orders and categories into one frame.
 
     Money columns are integer cents:
@@ -158,4 +159,6 @@ def build_line_items(tables: dict[str, pd.DataFrame],
         frame = frame.loc[~mask].copy()
 
     frame = frame.sort_values(["order_id", "order_item_id"]).reset_index(drop=True)
-    return Catalog(line_items=frame, excluded=excluded, source=read_source_manifest(Path(".")))
+    if manifest is None:
+        manifest = read_source_manifest(Path("data"))
+    return Catalog(line_items=frame, excluded=excluded, source=manifest)

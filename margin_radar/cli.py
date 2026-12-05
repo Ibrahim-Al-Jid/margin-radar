@@ -9,7 +9,7 @@ import pandas as pd
 
 from . import dashboard, fetch, losses, metrics, report
 from .load import (EXCLUDED_STATUSES, ORDERS_FILE, build_line_items, load_tables,
-                   verify_sources)
+                   read_source_manifest, verify_sources)
 from .money import format_brl, format_pct
 
 DEFAULT_DATA_DIR = Path("data")
@@ -38,7 +38,8 @@ def _load(args):
     if payments.exists():
         tables["order_payments"] = pd.read_csv(payments)
     drop = () if getattr(args, "include_canceled", False) else EXCLUDED_STATUSES
-    catalog = build_line_items(tables, drop_statuses=drop)
+    catalog = build_line_items(tables, drop_statuses=drop,
+                               manifest=read_source_manifest(Path(args.data_dir)))
     return tables, catalog
 
 

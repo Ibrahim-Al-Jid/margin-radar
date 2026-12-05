@@ -104,3 +104,7 @@ make test
 ```
 
 The suite covers the money helpers, the join, the aggregation, every detector, the breakeven maths, the report writer and the dashboard. The full-dataset tests check totals against direct sums over the raw CSV, the loss count against a direct count, the pinned hashes, and the payments reconciliation. They skip themselves if the data has not been fetched.
+
+## License
+
+MIT, copyright 2026 Ibrahim Hamdy. See [LICENSE](LICENSE).

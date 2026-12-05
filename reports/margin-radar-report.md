@@ -108,8 +108,13 @@ Across the 98,665 orders that appear in both the item table and the payments tab
 
 Data files (SHA-256 prefixes):
 
-| File | SHA-256 |
-|------|---------|
+| File                                  | SHA-256      |
+|---------------------------------------|--------------|
+| olist_order_items_dataset.csv         | 4f6abdbbc940 |
+| olist_products_dataset.csv            | 3e6569628a17 |
+| olist_orders_dataset.csv              | 8df58ef3d2d7 |
+| product_category_name_translation.csv | a81f0d1f27b2 |
+| olist_order_payments_dataset.csv      | 61674868ed7b |
 
 Excluded line items (orders that never became a sale): canceled: 542, unavailable: 7.
 
