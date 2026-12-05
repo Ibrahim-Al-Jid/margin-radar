@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "margin-radar"
+version = "0.1.0"
+description = "Finds where an e-commerce catalog loses money on recorded costs: price minus freight, per product and per category, with the price each losing row needs."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["pandas>=1.5"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+margin-radar = "margin_radar.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["margin_radar*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
