@@ -63,8 +63,8 @@ def cmd_verify(args):
         print("no source.json to verify against")
         return 1
     _print_table(["file", "match", "sha256"],
-                 [[c["name"], "ok" if c["ok"] else "MISMATCH", (c["actual"] or "missing")[:12]]
-                  for c in checks])
+                 [[c["name"], "ok" if c["ok"] else ("missing" if not c["actual"] else "MISMATCH"),
+                   (c["actual"] or "")[:12]] for c in checks])
     return 0 if all(c["ok"] for c in checks) else 1
 
 
@@ -167,10 +167,14 @@ def cmd_breakeven(args):
 
 
 def cmd_demo(args):
-    """One command that does the whole walk: verify, analyse, dashboard."""
+    """One command that does the whole walk: fetch if needed, verify, analyse, dashboard."""
+    checks = verify_sources(Path(args.data_dir))
+    if not checks or not all(c["ok"] for c in checks):
+        print("data missing or not matching the pinned hashes; downloading it")
+        fetch.fetch(Path(args.data_dir))
     status = cmd_verify(args)
     if status:
-        print("data does not match the pinned hashes; run `margin-radar fetch-data` first")
+        print("data does not match the pinned hashes even after downloading")
         return status
     cmd_analyze(args)
     cmd_dashboard(args)
